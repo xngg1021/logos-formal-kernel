@@ -31,8 +31,8 @@ jobs:
     outputs:
       release_version: ${{ steps.meta.outputs.release_version }}
       release_tag: ${{ steps.meta.outputs.release_tag }}
-      wheel_sha256: ${{ steps.meta.outputs.wheel_sha256 }}
-      sdist_sha256: ${{ steps.meta.outputs.sdist_sha256 }}
+      wheel_sha256: ${{ steps.dl.outputs.wheel_sha256 }}
+      sdist_sha256: ${{ steps.dl.outputs.sdist_sha256 }}
     steps:
       - name: Validate dispatch inputs
         id: meta
@@ -74,6 +74,7 @@ jobs:
           python scripts/package_acceptance.py
 
       - name: Download & validate exact GitHub Release distribution assets
+        id: dl
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_VERSION: ${{ steps.meta.outputs.release_version }}
