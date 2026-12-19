@@ -98,10 +98,11 @@ jobs:
           sdist = aset / f"logos_formal_kernel-{ver}.tar.gz"
           manifest = json.loads((aset / "release-manifest.json").read_text(encoding="utf-8"))
           assert manifest["version"] == ver and manifest["tag"] == tag, manifest
-          assert manifest["commit"] == head, (manifest["commit"], head)
+          m_commit = manifest.get("commit_sha") or manifest.get("commit")
+          assert m_commit == head, (m_commit, head)
           whl_sha = hashlib.sha256(whl.read_bytes()).hexdigest()
           sdist_sha = hashlib.sha256(sdist.read_bytes()).hexdigest()
-          by_name = {a["name"]: a["sha256"] for a in manifest["artifacts"]}
+          by_name = {(a.get("filename") or a.get("name")): a["sha256"] for a in manifest["artifacts"]}
           assert by_name[whl.name] == whl_sha, (by_name[whl.name], whl_sha)
           assert by_name[sdist.name] == sdist_sha, (by_name[sdist.name], sdist_sha)
           shutil.copy2(whl, up / whl.name)
@@ -116,7 +117,7 @@ jobs:
         if: inputs.mode == 'upload_and_verify'
         uses: actions/upload-artifact@v4
         with:
-          name: pypi-upload-bundle
+          name: verified-dist-bundle
           path: ${{ runner.temp }}/pypi-upload/*
           if-no-files-found: error
           retention-days: 1
@@ -135,7 +136,7 @@ jobs:
       - name: Download verified PyPI distribution bundle
         uses: actions/download-artifact@v4
         with:
-          name: pypi-upload-bundle
+          name: verified-dist-bundle
           path: dist
 
       - name: Publish distributions to PyPI via OIDC Trusted Publishing
