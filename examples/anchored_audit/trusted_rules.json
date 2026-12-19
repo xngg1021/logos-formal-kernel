@@ -1,0 +1,37 @@
+{
+  "TIER_A_REQUIRES_OVERNIGHT_SETTLEMENT": {
+    "rule_id": "TIER_A_REQUIRES_OVERNIGHT_SETTLEMENT",
+    "basis_kind": "sourced_rule",
+    "source_title": "Synthetic Liquidity Charter Rule 8.2 \u2014 Tier-A facilities must pass overnight settlement",
+    "formula": {
+      "op": "forall",
+      "var": "f",
+      "sort": "Facility",
+      "body": {
+        "op": "implies",
+        "antecedent": {
+          "op": "atom",
+          "predicate": "tier_a_liquidity",
+          "args": [
+            {
+              "kind": "var",
+              "name": "f",
+              "sort": "Facility"
+            }
+          ]
+        },
+        "consequent": {
+          "op": "atom",
+          "predicate": "passes_overnight_settlement",
+          "args": [
+            {
+              "kind": "var",
+              "name": "f",
+              "sort": "Facility"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

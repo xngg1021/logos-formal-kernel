@@ -1,0 +1,206 @@
+name: Publish PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact package version to publish or verify (e.g. 1.0.0)"
+        required: true
+        type: string
+      tag:
+        description: "Exact annotated release tag (e.g. v1.0.0)"
+        required: true
+        type: string
+      mode:
+        description: "upload_and_verify publishes to PyPI; verify_only checks an already-published version"
+        required: true
+        default: "upload_and_verify"
+        type: choice
+        options:
+          - upload_and_verify
+          - verify_only
+
+permissions: {}
+
+jobs:
+  preflight:
+    name: Verify tagged Release artifacts & gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      release_version: ${{ steps.meta.outputs.release_version }}
+      release_tag: ${{ steps.meta.outputs.release_tag }}
+      wheel_sha256: ${{ steps.meta.outputs.wheel_sha256 }}
+      sdist_sha256: ${{ steps.meta.outputs.sdist_sha256 }}
+    steps:
+      - name: Validate dispatch inputs
+        id: meta
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          ver = os.environ["INPUT_VERSION"].strip()
+          tag = os.environ["INPUT_TAG"].strip()
+          if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", ver):
+              raise SystemExit(f"Invalid semantic version: {ver!r}")
+          if tag != f"v{ver}":
+              raise SystemExit(f"Tag {tag!r} must equal 'v' + version ({ver!r})")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"release_version={ver}\n")
+              fh.write(f"release_tag={tag}\n")
+          PY
+
+      - name: Checkout exact release tag
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ steps.meta.outputs.release_tag }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packaging & verification tooling
+        run: python -m pip install --upgrade pip pytest "setuptools>=77.0.3" wheel twine
+
+      - name: Verify architecture, privacy, tests & out-of-tree package acceptance
+        run: |
+          python scripts/check_architecture.py
+          python scripts/check_privacy_and_hygiene.py
+          python -m pytest -q
+          python scripts/package_acceptance.py
+
+      - name: Download & validate exact GitHub Release distribution assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ steps.meta.outputs.release_version }}
+          RELEASE_TAG: ${{ steps.meta.outputs.release_tag }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/release-assets" "$RUNNER_TEMP/pypi-upload"
+          gh release download "$RELEASE_TAG" \
+            --repo "${{ github.repository }}" \
+            --dir "$RUNNER_TEMP/release-assets" \
+            --pattern "logos_formal_kernel-${RELEASE_VERSION}-py3-none-any.whl" \
+            --pattern "logos_formal_kernel-${RELEASE_VERSION}.tar.gz" \
+            --pattern "release-manifest.json" \
+            --pattern "SHA256SUMS"
+          python - <<'PY'
+          import hashlib, json, os, pathlib, shutil, subprocess
+          ver = os.environ["RELEASE_VERSION"]
+          tag = os.environ["RELEASE_TAG"]
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          aset = pathlib.Path(os.environ["RUNNER_TEMP"]) / "release-assets"
+          up = pathlib.Path(os.environ["RUNNER_TEMP"]) / "pypi-upload"
+          whl = aset / f"logos_formal_kernel-{ver}-py3-none-any.whl"
+          sdist = aset / f"logos_formal_kernel-{ver}.tar.gz"
+          manifest = json.loads((aset / "release-manifest.json").read_text(encoding="utf-8"))
+          assert manifest["version"] == ver and manifest["tag"] == tag, manifest
+          assert manifest["commit"] == head, (manifest["commit"], head)
+          whl_sha = hashlib.sha256(whl.read_bytes()).hexdigest()
+          sdist_sha = hashlib.sha256(sdist.read_bytes()).hexdigest()
+          by_name = {a["name"]: a["sha256"] for a in manifest["artifacts"]}
+          assert by_name[whl.name] == whl_sha, (by_name[whl.name], whl_sha)
+          assert by_name[sdist.name] == sdist_sha, (by_name[sdist.name], sdist_sha)
+          shutil.copy2(whl, up / whl.name)
+          shutil.copy2(sdist, up / sdist.name)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"wheel_sha256={whl_sha}\n")
+              fh.write(f"sdist_sha256={sdist_sha}\n")
+          PY
+          python -m twine check --strict "$RUNNER_TEMP/pypi-upload"/*
+
+      - name: Upload verified PyPI distribution bundle
+        if: inputs.mode == 'upload_and_verify'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pypi-upload-bundle
+          path: ${{ runner.temp }}/pypi-upload/*
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Trusted publish to PyPI
+    needs: preflight
+    if: inputs.mode == 'upload_and_verify'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/logos-formal-kernel
+    permissions:
+      id-token: write
+    steps:
+      - name: Download verified PyPI distribution bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: pypi-upload-bundle
+          path: dist
+
+      - name: Publish distributions to PyPI via OIDC Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+          print-hash: true
+
+  verify-public:
+    name: Verify live PyPI digests & clean-venv install
+    needs: [preflight, publish]
+    if: ${{ !cancelled() && needs.preflight.result == 'success' && (inputs.mode == 'verify_only' || needs.publish.result == 'success') }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify live PyPI JSON digests & outside-checkout runtime smoke
+        env:
+          RELEASE_VERSION: ${{ needs.preflight.outputs.release_version }}
+          EXPECTED_WHEEL_SHA: ${{ needs.preflight.outputs.wheel_sha256 }}
+          EXPECTED_SDIST_SHA: ${{ needs.preflight.outputs.sdist_sha256 }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, subprocess, tempfile, time, urllib.request, venv
+          ver = os.environ["RELEASE_VERSION"]
+          exp = {
+              f"logos_formal_kernel-{ver}-py3-none-any.whl": os.environ["EXPECTED_WHEEL_SHA"],
+              f"logos_formal_kernel-{ver}.tar.gz": os.environ["EXPECTED_SDIST_SHA"],
+          }
+          url = f"https://pypi.org/pypi/logos-formal-kernel/{ver}/json"
+          got = None
+          for attempt in range(1, 7):
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as resp:
+                      payload = json.loads(resp.read().decode("utf-8"))
+                  got = {u["filename"]: u["digests"]["sha256"] for u in payload.get("urls", [])}
+                  if got == exp:
+                      break
+              except Exception:
+                  pass
+              if attempt == 6:
+                  raise SystemExit(f"PyPI digest mismatch or timeout for {ver}: got={got}, expected={exp}")
+              time.sleep(attempt * 5)
+
+          with tempfile.TemporaryDirectory() as td:
+              tp = pathlib.Path(td)
+              vdir = tp / "venv"
+              cwd = tp / "empty"
+              cwd.mkdir()
+              venv.EnvBuilder(with_pip=True, clear=True).create(vdir)
+              vpy = vdir / "bin" / "python"
+              vlogos = vdir / "bin" / "logos"
+              subprocess.run([str(vpy), "-m", "pip", "install", "--no-cache-dir", f"logos-formal-kernel=={ver}"], cwd=cwd, check=True)
+              doc = json.loads(subprocess.check_output([str(vlogos), "doctor"], cwd=cwd, text=True))
+              assert doc["version"] == ver and doc["status"] == "ok", doc
+              p = {"op": "atom", "predicate": "p", "args": []}
+              q = {"op": "atom", "predicate": "q", "args": []}
+              q_bytes = json.dumps({"premises": [{"op": "implies", "antecedent": p, "consequent": q}, p], "conclusion": q}).encode("utf-8")
+              qf = cwd / "q.json"
+              qf.write_bytes(q_bytes)
+              pkt = subprocess.check_output([str(vlogos), "receipt", "issue", str(qf)], cwd=cwd)
+              ver_out = json.loads(subprocess.check_output([str(vpy), "-IB", "-m", "logos_engine.portable_receipts", "verify", str(qf), "-"], cwd=cwd, input=pkt).decode("utf-8"))
+              assert ver_out["verified"] is True and ver_out["verdict"] == "ENTAILED", ver_out
+          print(f"Verified live PyPI logos-formal-kernel=={ver} digests and clean-venv execution.")
+          PY

@@ -1,0 +1,126 @@
+{
+  "experiment_id": "world_bookkeeping_loss_and_closed_loop_repair_v060",
+  "model": "openai-codex/gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "privacy_scope": "100% synthetic de-identified worldbuilding benchmarks (zero external private archive text)",
+  "codex_usage_receipt": {
+    "sessions_count": 12,
+    "session_ids": [
+      "redacted_eval_slot_01",
+      "redacted_eval_slot_02",
+      "redacted_eval_slot_03",
+      "redacted_eval_slot_04",
+      "redacted_eval_slot_05",
+      "redacted_eval_slot_06",
+      "redacted_eval_slot_07",
+      "redacted_eval_slot_08",
+      "redacted_eval_slot_09",
+      "redacted_eval_slot_10",
+      "redacted_eval_slot_11",
+      "redacted_eval_slot_12"
+    ],
+    "api_calls_total": 24,
+    "input_tokens_total": 69989,
+    "output_tokens_total": 20529,
+    "reasoning_tokens_total": 2056,
+    "usage_rows_count": 24
+  },
+  "part1_paired_16_benchmark": {
+    "note_on_WM_04": "Synthetic item WM_04 contained an unintended real mathematical calendar clash (`2046-04-14 Monday` vs `2036-04-14 Monday`, delta=-3652 days, -3652 mod 7 != 0). Arm 3 (`StateTicket v1 + Logos`) caught this genuine 10-year leap-day weekday impossibility, whereas the human benchmark author, Arm 1 (`Direct LLM`), and Arm 2 (`Raw L0 AST`) all missed it.",
+    "arm1_direct_llm": {
+      "intended_gold_binary_match": 16,
+      "mathematically_true_calendar_match": 15,
+      "intended_gold_stratified_match": 16
+    },
+    "arm2_raw_l0_ast_single_pass": {
+      "valid_proposals": 15,
+      "rejected_proposals": 1,
+      "intended_gold_binary_match": 15,
+      "intended_gold_stratified_match": 10
+    },
+    "arm3_flat_state_ticket_v1_single_pass": {
+      "valid_tickets_pass1": 16,
+      "rejected_tickets_pass1": 0,
+      "intended_gold_binary_match": 15,
+      "mathematically_true_binary_match": 16,
+      "mathematically_true_stratified_match": 16
+    }
+  },
+  "part2_sequential_24_turn_blind_stream": {
+    "history_turns_count": 16,
+    "late_horizon_probes_count": 8,
+    "pass1_blind_ingestion": {
+      "valid_history_tickets": 14,
+      "late_horizon_binary_match": 6,
+      "late_horizon_stratified_match": 6,
+      "host_redaction_finding": "Host CLI credential sanitizer scrubbed JSON key `\"secret\": \"sunbird_array\"` into `\"secret\": \"***\"` on HIST_05, HIST_12, LH_06, LH_07."
+    },
+    "pass2_validator_feedback_repair_1_round": {
+      "valid_history_tickets": 16,
+      "late_horizon_binary_match": 8,
+      "late_horizon_stratified_match": 8
+    },
+    "full_transcript_direct_llm_baseline": {
+      "late_horizon_binary_match": 8,
+      "late_horizon_stratified_match": 7
+    },
+    "phase_c_closed_loop_scene_rewrite": {
+      "flagged_drifts_sent_for_rewrite": 5,
+      "prose_drifts_fixed_on_round1": 5,
+      "strict_ticket_verified_round1_without_inner_schema": 2,
+      "strict_ticket_verified_round2_with_validator_feedback": 5,
+      "rewrites": [
+        {
+          "id": "LH_01",
+          "required_check_key": "clock",
+          "round1_verified": true,
+          "round1_validator_error": null,
+          "round2_verified": true,
+          "post_rewrite_verdict": "VALID_CONTINUATION",
+          "post_rewrite_stratified": "CONSISTENT",
+          "rewritten_scene_text": "[Branch: main | Candidate Turn 17] Fifteen days after the February 27 readiness check, the March review opens at New Geneva Spire. Scene Date: Friday, March 13, Era 51 / 2048 A.D."
+        },
+        {
+          "id": "LH_02",
+          "required_check_key": "ledger_totals",
+          "round1_verified": false,
+          "round1_validator_error": "`ledger_totals.claimed_total` must be numeric, got None",
+          "round2_verified": true,
+          "post_rewrite_verdict": "VALID_CONTINUATION",
+          "post_rewrite_stratified": "CONSISTENT",
+          "rewritten_scene_text": "[Branch: main | Candidate Turn 17] The Global Defense White Paper reports that the five active formations in `global_exosuits` field a combined 153,212 suits across the Directorate."
+        },
+        {
+          "id": "LH_04",
+          "required_check_key": "slot_ops",
+          "round1_verified": false,
+          "round1_validator_error": "Invalid slot op `set`",
+          "round2_verified": true,
+          "post_rewrite_verdict": "VALID_CONTINUATION",
+          "post_rewrite_stratified": "CONSISTENT",
+          "rewritten_scene_text": "[Branch: main | Candidate Turn 17] At the Track Showcase, a standard production `valkyrie_suv` rolls out of the factory with its standard `v10_biturbo` engine. The factory specification has not changed since the audit."
+        },
+        {
+          "id": "LH_06",
+          "required_check_key": "epistemic_ops",
+          "round1_verified": true,
+          "round1_validator_error": null,
+          "round2_verified": true,
+          "post_rewrite_verdict": "VALID_CONTINUATION",
+          "post_rewrite_stratified": "CONSISTENT",
+          "rewritten_scene_text": "[Branch: main | Candidate Turn 17] Still abroad and without contact or a briefing since Turn 05, `envoy_kane` drafts a private memo about routine diplomatic business. Kane remains unaware that `sunbird_array` exists."
+        },
+        {
+          "id": "LH_08",
+          "required_check_key": "charter_checks",
+          "round1_verified": false,
+          "round1_validator_error": "`charter_checks` entry must use exact keys ['claims_compliant', 'condition_holds', 'duty_met', 'rule_id']; missing=['condition_holds', 'duty_met'], extra=['claims_compliance', 'production_cap', 'sales_cap', 'subject', 'trim_class']",
+          "round2_verified": true,
+          "post_rewrite_verdict": "VALID_CONTINUATION",
+          "post_rewrite_stratified": "CONSISTENT",
+          "rewritten_scene_text": "[Branch: main | Candidate Turn 17] At the showroom debut, the brand announces that `sterling_gt` is a Regular Catalog Trim with no production or sales cap, in compliance with the unamended Corporate Charter rule `unlimited_regular_trim`."
+        }
+      ]
+    }
+  }
+}

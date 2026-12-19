@@ -1,0 +1,21 @@
+include LICENSE
+include README.md
+include README.zh-CN.md
+include CHARTER-v0.7-OCCAM.zh-CN.md
+include plugin.json
+include mcp.json
+recursive-include docs *.md *.svg *.html
+recursive-include skills *.md
+recursive-include scripts *.py
+recursive-include examples *.json *.jsonl
+recursive-include receipts *.json
+recursive-include reviews/v1.0 *.md *.py *.json
+include outputs/philosophy_32_taxonomy_v060.json
+include outputs/multilingual_parallel_7lang_receipt.json
+include outputs/de_scarcity_blind_heldout_6_scorecard.json
+include outputs/blind_e2e_ablation_24_scorecard.json
+include outputs/world_bookkeeping_loss_scorecard_v060.json
+prune corpus
+prune fixtures
+prune benchmarks
+prune tests

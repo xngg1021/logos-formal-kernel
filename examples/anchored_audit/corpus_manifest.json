@@ -1,0 +1,48 @@
+{
+  "corpus_id": "synthetic_municipal_reserve_demo",
+  "documents": [
+    {
+      "doc_id": "DOC_RESERVE_POLICY_2026",
+      "revision_id": "rev-2026-12-01",
+      "lang": "en",
+      "source_url": "https://www.example.org/synthetic/municipal-reserve-policy-2026",
+      "raw_sha256": "9614cc4aa249fb28312c3a0e31ce1368f715b7ffef24b45a714c4589f5854cbb",
+      "clean_sha256": "9614cc4aa249fb28312c3a0e31ce1368f715b7ffef24b45a714c4589f5854cbb",
+      "rights_state": "evidence-spans",
+      "available_at": "2026-12-01T00:00:00Z",
+      "published_at": "2026-12-01T00:00:00Z",
+      "upstream_ref": null,
+      "upstream_status": "primary",
+      "segments": [
+        {
+          "segment_id": "DOC_RESERVE_POLICY_2026__s1",
+          "start": 0,
+          "end": 106,
+          "quote": "Section 4.1 Reserve Mandate: Every municipal treasury account holds investment-grade sovereign bonds only.",
+          "quote_sha256": "5deef863c07c39a6dbe2180e3da2d89696f2a815e0e8ff333931d95e8f98c207"
+        },
+        {
+          "segment_id": "DOC_RESERVE_POLICY_2026__s2",
+          "start": 0,
+          "end": 80,
+          "quote": "Section 7.2 Q4 Disclosure: Account alpha_reserve holds unrated commercial paper.",
+          "quote_sha256": "7105fa2565cc7abd2698f6f61190900a3c21d3670f40ff566b6eaaaf39b36362"
+        },
+        {
+          "segment_id": "DOC_RESERVE_POLICY_2026__s3",
+          "start": 0,
+          "end": 91,
+          "quote": "Section 8.1 Tier-A Facility: Facility beta_vault carries certified Tier-A liquidity status.",
+          "quote_sha256": "a3c141a049a0b0f2bd9b465df7bd7e234cb93db53ff735ed3bdd74dd4956d72f"
+        },
+        {
+          "segment_id": "DOC_RESERVE_POLICY_2026__s4",
+          "start": 0,
+          "end": 83,
+          "quote": "Section 8.4 Audit Note: Facility beta_vault failed overnight collateral settlement.",
+          "quote_sha256": "4ee497d9e1db4fe871910a6d7b843fd8268929f18a122b683bf37a8bc9743bdd"
+        }
+      ]
+    }
+  ]
+}

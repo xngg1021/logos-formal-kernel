@@ -1,0 +1,30 @@
+{
+  "premises": [
+    {
+      "op": "atom",
+      "predicate": "ReceiptEarned",
+      "args": []
+    },
+    {
+      "op": "atom",
+      "predicate": "ReceiptBound",
+      "args": []
+    }
+  ],
+  "conclusion": {
+    "op": "and",
+    "left": {
+      "op": "atom",
+      "predicate": "ReceiptEarned",
+      "args": []
+    },
+    "right": {
+      "op": "not",
+      "sub": {
+        "op": "atom",
+        "predicate": "ReceiptBound",
+        "args": []
+      }
+    }
+  }
+}

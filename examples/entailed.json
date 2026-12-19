@@ -1,0 +1,27 @@
+{
+  "premises": [
+    {
+      "op": "atom",
+      "predicate": "Paid",
+      "args": []
+    },
+    {
+      "op": "implies",
+      "antecedent": {
+        "op": "atom",
+        "predicate": "Paid",
+        "args": []
+      },
+      "consequent": {
+        "op": "atom",
+        "predicate": "Shipped",
+        "args": []
+      }
+    }
+  ],
+  "conclusion": {
+    "op": "atom",
+    "predicate": "Shipped",
+    "args": []
+  }
+}

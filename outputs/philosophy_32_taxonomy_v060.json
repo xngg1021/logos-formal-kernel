@@ -1,0 +1,79 @@
+{
+  "engine_version": "0.7.0",
+  "benchmark": "philosophy_32_taxonomy_v060_comparison",
+  "total_problems": 32,
+  "v050_solved_count": 24,
+  "v060_newly_resolved_among_8_limits": 7,
+  "v060_effective_resolved_total": 31,
+  "remaining_honest_semantic_boundaries": 1,
+  "elapsed_ms": 5611.38,
+  "horizon_upgrades": {
+    "E04": {
+      "v060_mechanism": "Brewka stratified preferred subtheories (stratum 0 hard draw + stratum 1 symmetric defaults)",
+      "preferred_extensions_count": 3,
+      "skeptical_verdict_not_w1": "AMBIGUOUS_CONTINGENT",
+      "credulously_entailed": true,
+      "v060_status": "RESOLVED_IN_V060",
+      "scope_note": "Avoids deductive conjunction explosion via symmetric maximal consistent subtheories; note this models qualitative non-monotonic acceptance rather than real-valued Kolmogorov probability measures."
+    },
+    "D02": {
+      "v060_mechanism": "Dyadic CondObl + free-choice permission block check",
+      "dyadic_ross_weakening": "ENTAILED",
+      "free_choice_burn_permitted": "NOT_ENTAILED",
+      "v060_status": "REMAINS_INTENSIONAL_SEMANTIC_BOUNDARY",
+      "scope_note": "Extensional/intensional possible-world ranking still validates O(A | T) |- O(A v B | T) (though blocking P(B)); eliminating Ross weakening itself requires hyperintensional truthmaker or action-alternative semantics."
+    },
+    "D03": {
+      "v060_mechanism": "Hansson dyadic conditional obligation CondObl(help, robbed)",
+      "consistency_with_actual_robbery": "CONSISTENT",
+      "entails_unconditional_ought_robbed": "REFUTED",
+      "v060_status": "RESOLVED_IN_V060",
+      "scope_note": "Separates reparative obligation under factual condition `robbed` from unconditional ideal worlds (`~robbed`), blocking derivation of O(robbed | T)."
+    },
+    "D04": {
+      "v060_mechanism": "Non-agglomerative stratified preferred normative extensions",
+      "preferred_extensions": [
+        [
+          "incompat",
+          "filial_duty"
+        ],
+        [
+          "incompat",
+          "patriotic_duty"
+        ]
+      ],
+      "skeptical_disjunctive_obligation": "ENTAILED",
+      "v060_status": "RESOLVED_IN_V060",
+      "scope_note": "Preserves conflicting prima facie obligations in two non-explosive extensions while skeptically entailing O(stay v depart)."
+    },
+    "D05": {
+      "v060_mechanism": "Hansson dyadic preference-ranked world semantics CondObl(psi, phi)",
+      "four_premise_consistency": "CONSISTENT",
+      "ctd_duty_active": "ENTAILED",
+      "violation_not_entailed_by_norms": "NOT_ENTAILED",
+      "v060_status": "RESOLVED_IN_V060",
+      "scope_note": "Satisfies all four Chisholm independence & non-redundancy desiderata with verified ranked Kripke model."
+    },
+    "L04": {
+      "v060_mechanism": "Variable-domain Kripke quantification (`domain_mode='variable'`, world-local domains D(w))",
+      "barcan_verdict_variable_domain": "NOT_ENTAILED",
+      "countermodel_well_formed": true,
+      "v060_status": "RESOLVED_IN_V060",
+      "scope_note": "Separates actual-world domain D(w0) from accessible counterfactual domain D(w1), refuting Barcan formula with explicit typed countermodel."
+    },
+    "T01": {
+      "v060_mechanism": "Exact Cantor back-and-forth ultrahomogeneous evaluator over `(Q, <)` (`allow_infinite_model=True`)",
+      "verdict_with_infinite_witness": "CONSISTENT",
+      "infinite_carrier": "Q_dense_linear_order",
+      "v060_status": "RESOLVED_IN_V060",
+      "scope_note": "Certifies satisfiability in decidable dense linear order without endpoints `(Q, <)` without faking a finite domain; arbitrary undecidable first-order theories outside `(Q, <)` remain bounded `UNDETERMINED`."
+    },
+    "K02": {
+      "v060_mechanism": "Supervaluationist penumbra suspension over maximal admissible tolerance subtheories",
+      "preferred_precisifications_count": 5,
+      "borderline_grain_2_skeptical_verdict": "AMBIGUOUS_CONTINGENT",
+      "v060_status": "RESOLVED_IN_V060",
+      "scope_note": "Produces 5 maximal consistent cutoff thresholds (1..5) and suspends borderline cases (`NOT_ENTAILED`) instead of classical contradiction explosion."
+    }
+  }
+}

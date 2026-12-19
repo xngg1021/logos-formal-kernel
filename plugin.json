@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "logos-formal-kernel",
+  "version": "1.0.0",
+  "description": "Deterministic bounded multi-sorted FOL / modal / attribution kernel, portable zero-solver verification receipts, structural clause linter, upstream industry-standard verifiers, and SMT-LIB / DIMACS / TPTP / Lean 4 interoperability bridge.",
+  "author": {
+    "name": "Junfu Shi (SJF, xngg1021)",
+    "url": "https://github.com/xngg1021"
+  },
+  "homepage": "https://github.com/xngg1021/logos-formal-kernel",
+  "repository": "https://github.com/xngg1021/logos-formal-kernel.git",
+  "license": "LicenseRef-Source-Lineage-1.0",
+  "keywords": [
+    "formal-verification",
+    "first-order-logic",
+    "smt-lib",
+    "z3",
+    "lean4",
+    "mcp-server",
+    "proof-certificates"
+  ]
+}

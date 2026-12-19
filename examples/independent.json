@@ -1,0 +1,14 @@
+{
+  "premises": [
+    {
+      "op": "atom",
+      "predicate": "Paid",
+      "args": []
+    }
+  ],
+  "conclusion": {
+    "op": "atom",
+    "predicate": "Shipped",
+    "args": []
+  }
+}

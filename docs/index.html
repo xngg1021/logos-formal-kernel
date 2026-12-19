@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logos Formal Kernel v1.0.0 — Bilingual Interactive Portal</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --surface: #f8fafc;
+      --accent: #0f172a;
+      --ok: #0f766e;
+      --warn: #92400e;
+      --err: #9f1239;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--fg);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 24px 0;
+    }
+    .top-bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 {
+      font-size: 1.35rem;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border: 1px solid var(--fg);
+      border-radius: 3px;
+      margin-left: 8px;
+    }
+    .lang-btn {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border: 1px solid var(--fg);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .lang-btn:hover { background: var(--fg); color: var(--bg); }
+    .subtitle {
+      max-width: 1120px;
+      margin: 8px auto 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    nav.tabs {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    nav.tabs button {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      padding: 9px 15px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    nav.tabs button.active {
+      background: var(--bg);
+      color: var(--fg);
+      border-color: var(--border);
+      border-radius: 4px 4px 0 0;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+    .kpi .num {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .kpi .lbl {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface); font-weight: 600; }
+    code, pre {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+    .doc-links a {
+      text-decoration: none;
+      color: var(--fg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 7px 12px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .doc-links a:hover { border-color: var(--fg); }
+    .calc-box {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 16px;
+      background: var(--surface);
+    }
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    select, input[type="text"] {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+    }
+    .tag-ok { color: var(--ok); font-weight: 700; font-family: var(--mono); }
+    .tag-warn { color: var(--warn); font-weight: 700; font-family: var(--mono); }
+    .tag-err { color: var(--err); font-weight: 700; font-family: var(--mono); }
+    footer {
+      max-width: 1120px;
+      margin: 28px auto 40px;
+      padding: 16px 24px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    [data-lang="zh"] { display: none; }
+    body.zh [data-lang="en"] { display: none; }
+    body.zh [data-lang="zh"] { display: revert; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div>
+        <h1>
+          <span data-lang="en">Logos Formal Kernel</span>
+          <span data-lang="zh">Logos 形式推演与原文锚定核验内核</span>
+          <span class="badge">v1.0.0</span>
+        </h1>
+      </div>
+      <button class="lang-btn" id="toggleLang" type="button">切换简体中文 / English</button>
+    </div>
+    <p class="subtitle" data-lang="en">
+      Zero-dependency Python 3.11+ formal verification kernel: 19 lower-triangular modules, portable cross-process zero-solver receipts (<code>logos-receipt/pilot-1</code>), 4 upstream industrial standards, 4 theorem-prover bridges, and 14 in-memory <code>stdio MCP</code> tools.
+    </p>
+    <p class="subtitle" data-lang="zh">
+      零第三方运行时依赖的 Python 3.11+ 确定性形式核验内核：19 个单向下三角模块、跨进程零求解可携带回执 <code>logos-receipt/pilot-1</code>、4 类上游行业标准静检、4 类定理证明导出桥接与 14 项纯内存 <code>stdio MCP</code> 工具。
+    </p>
+    <nav class="tabs" role="tablist">
+      <button class="active" data-tab="overview" type="button">
+        <span data-lang="en">1. Overview &amp; Docs</span><span data-lang="zh">1. 总览与专题导航</span>
+      </button>
+      <button data-tab="cases" type="button">
+        <span data-lang="en">2. Empirical Case Studies</span><span data-lang="zh">2. 实测案例与基准收据</span>
+      </button>
+      <button data-tab="arch" type="button">
+        <span data-lang="en">3. 19-Module Matrix &amp; Receipts</span><span data-lang="zh">3. 十九模块矩阵与可携带回执</span>
+      </button>
+      <button data-tab="mcp" type="button">
+        <span data-lang="en">4. 14 MCP Tools &amp; Bridges</span><span data-lang="zh">4. MCP 工具与求解桥接</span>
+      </button>
+      <button data-tab="explorer" type="button">
+        <span data-lang="en">5. Interactive Receipt Explorer</span><span data-lang="zh">5. 可携带回执交互推演台</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel active" id="tab-overview">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="num">0 deps</div><div class="lbl" data-lang="en">Pure Python 3.11+ stdlib runtime</div><div class="lbl" data-lang="zh">纯 Python 3.11+ 标准库运行时</div></div>
+        <div class="kpi"><div class="num">19 × 19</div><div class="lbl" data-lang="en">AST-verified lower-triangular modules</div><div class="lbl" data-lang="zh">语法树锁定的单向下三角模块矩阵</div></div>
+        <div class="kpi"><div class="num">14 MCP</div><div class="lbl" data-lang="en">Dual-framing JSONL + Content-Length tools</div><div class="lbl" data-lang="zh">支持双帧协议的纯内存 MCP 工具</div></div>
+        <div class="kpi"><div class="num">262 + 560</div><div class="lbl" data-lang="en">Temporal replay vectors &amp; zero-solver receipt pairs</div><div class="lbl" data-lang="zh">时序回放向量与零求解回执对拍题</div></div>
+      </div>
+
+      <div class="doc-links" data-lang="en">
+        <a href="../README.md">English Homepage (README.md)</a>
+        <a href="case-studies.md">Empirical Case Studies &amp; Receipts</a>
+        <a href="portable-receipts-and-architecture.md">19-Module Architecture &amp; Portable Receipts</a>
+        <a href="mcp-and-solver-bridges.md">MCP Server &amp; External Solver Bridges</a>
+        <a href="../reviews/v1.0/README.md">v1.0 Replay Vectors (262 + 330×4)</a>
+      </div>
+      <div class="doc-links" data-lang="zh">
+        <a href="../README.zh-CN.md">中文主页 (README.zh-CN.md)</a>
+        <a href="case-studies.zh-CN.md">实测案例与可复核收据深度报告</a>
+        <a href="portable-receipts-and-architecture.zh-CN.md">单向下三角十九模块与可携带回执手册</a>
+        <a href="mcp-and-solver-bridges.zh-CN.md">MCP 服务端与外部求解桥接手册</a>
+        <a href="../reviews/v1.0/README.zh-CN.md">v1.0 时序与回执回放向量 (262 + 330×4)</a>
+      </div>
+
+      <h3 data-lang="en">Quickstart: Install, Verify &amp; Exchange Portable Zero-Solver Receipts</h3>
+      <h3 data-lang="zh">快速上手：安装与跨进程零求解回执签发复核</h3>
+      <pre>python -m pip install .
+logos doctor
+logos receipt issue examples/entailed.json &gt; entailed.receipt.json
+logos receipt verify examples/entailed.json entailed.receipt.json</pre>
+    </section>
+
+    <section class="panel" id="tab-cases">
+      <h3 data-lang="en">Primary-Source &amp; Cross-Linguistic Showcase Cases</h3>
+      <h3 data-lang="zh">公开权威档案与跨语种实测标杆案例</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th data-lang="en">Primary Source &amp; Domain</th><th data-lang="zh">权威出处与领域</th>
+            <th data-lang="en">Base Fact vs. Stronger Claim Tested</th><th data-lang="zh">基础事实与待检强推论对照</th>
+            <th data-lang="en">Logos v1.0.0 Outcome</th><th data-lang="zh">Logos v1.0.0 核验结论</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>A01</code></td>
+            <td>U.S. BLS Nonfarm Payrolls (2024-09 / 10 / 11)</td>
+            <td data-lang="en"><code>+142k → +159k → +78k</code> revisions coexist vs. equating initial estimate to unobserved truth</td>
+            <td data-lang="zh">三版非农月增（14.2万→15.9万→7.8万）并存 vs. 将初报等同于真实增量</td>
+            <td><span class="tag-warn">NOT_ENTAILED</span> (dual-model receipt)</td>
+          </tr>
+          <tr>
+            <td><code>D01</code></td>
+            <td>SEC EDGAR Form 10-K vs. Form 10-K/A</td>
+            <td data-lang="en">FY2025 loss restated <code>+$308,657</code> (non-reliance confirmed) vs. open Q1 2026 assessment</td>
+            <td data-lang="zh">年报净亏损上调 308,657 美元（旧报失效）vs. 尚在评估的一季报重述</td>
+            <td><span class="tag-ok">ENTAILED</span> / <span class="tag-warn">NOT_ENTAILED</span></td>
+          </tr>
+          <tr>
+            <td><code>D03</code></td>
+            <td>European Central Bank Policy Statement</td>
+            <td data-lang="en">Three ECB policy rates <code>+25bp</code> eff. Dec 23 vs. universal retail deposit hike <code>∀b:EuroBank</code></td>
+            <td data-lang="zh">欧央行三项政策利率上调 25 基点 vs. 欧元区每家商业银行同步上调全部存款利率</td>
+            <td><span class="tag-warn">NOT_ENTAILED</span></td>
+          </tr>
+          <tr>
+            <td><code>E03</code></td>
+            <td>UK Supreme Court <code>UKSC 2025/0144</code> (Optis v Apple)</td>
+            <td data-lang="en">EWCA <code>$0.15/unit</code> FRAND order set aside vs. remanded High Court rate <code>&lt; $0.15</code></td>
+            <td data-lang="zh">最高法院撤销 0.15 美元费率裁定并发回重估 vs. 重估费率必低于 0.15 美元</td>
+            <td><span class="tag-ok">ENTAILED</span> / <span class="tag-warn">NOT_ENTAILED</span></td>
+          </tr>
+          <tr>
+            <td><code>E04</code></td>
+            <td>WHO Global Health Financing (2026)</td>
+            <td data-lang="en">Group-mean ratio <code>$2,814 / $9 = 312.67x</code> vs. pairwise country claim <code>∀h ∀l</code></td>
+            <td data-lang="zh">高低收入组人均公共卫生支出组均值比 312.67 倍 vs. 逐国两两比较全称拔高</td>
+            <td><span class="tag-err">OVERCOMMITTED</span> blocked</td>
+          </tr>
+          <tr>
+            <td><code>UDHR-7</code></td>
+            <td>UN UDHR Parallel Clauses (<code>zh/en/es/ru/de/tr/ja</code>)</td>
+            <td data-lang="en">Cross-linguistic negative concord across 45 parallel pairs + 2 negative controls</td>
+            <td data-lang="zh">七语种否定呼应平行条款（45 组等价对 + 2 组分歧负对照）</td>
+            <td><span class="tag-ok">47 / 47</span> (12 false clashes blocked)</td>
+          </tr>
+          <tr>
+            <td><code>DE-6</code></td>
+            <td>German V8/V12 <code>Final Edition</code> Held-Out</td>
+            <td data-lang="en">Generation-scoped farewell trim vs. permanent engine termination across future series</td>
+            <td data-lang="zh">特定代际告别版承诺 vs. 跨代际永久停产某排量发动机</td>
+            <td><span class="tag-ok">6 / 6</span> blind held-out</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="tab-arch">
+      <h3 data-lang="en">Strict 19-Module Lower-Triangular Kernel Order</h3>
+      <h3 data-lang="zh">单向下三角十九模块依赖顺序</h3>
+      <pre>0 invariants  →  1 l0_calculus  →  2 json_ast  →  3 proofcheck  →  4 l1_evaporator
+→  5 l4_typology  →  6 l2_fallacy  →  7 l3_ledger  →  8 portable_receipts  →  9 reglint
+→  10 compare  →  11 solver_bridge  →  12 universal_pipeline  →  13 upstream_core
+→  14 upstream_xbrl  →  15 upstream_dmn  →  16 mcp_server  →  17 cli  →  18 __init__</pre>
+      <p data-lang="en">
+        <code>portable_receipts.py</code> sits at layer <code>8</code> (importing only layers <code>1, 2, 3, 7</code>), ships inside the 25-member <code>wheel</code>, and guarantees via AST inspection that <code>verify()</code> and <code>verify_finite_receipt()</code> make zero solver calls and zero filesystem reads.
+      </p>
+      <p data-lang="zh">
+        <code>portable_receipts.py</code> 位于第 <code>8</code> 层（仅依赖前置层 <code>1, 2, 3, 7</code>），随 25 成员标准 <code>wheel</code> 分发，并由语法树门禁静态保证 <code>verify()</code> 与 <code>verify_finite_receipt()</code> 全程零求解调用、零文件读写。
+      </p>
+    </section>
+
+    <section class="panel" id="tab-mcp">
+      <h3 data-lang="en">14 In-Memory <code>stdio MCP</code> Tools &amp; 4 Theorem-Prover Exports</h3>
+      <h3 data-lang="zh">十四项纯内存 <code>stdio MCP</code> 工具与四类外部证明格式导出</h3>
+      <pre>MCP Tools (14):
+  logos_doctor · logos_check_entailment · logos_check_consistency · logos_check_purification
+  logos_compare_formalizations · logos_lint_clauses · logos_verify_proposal · logos_export_formal
+  logos_solve_hybrid · logos_cross_check_smt · logos_audit_xbrl_json · logos_analyze_dmn_table
+  logos_lint_akoma_ntoso · logos_audit_argumentation
+
+External Exports (4):
+  SMT-LIB v2.6 (.smt2) · Tseitin DIMACS CNF (.cnf) · Typed TPTP TFF (.p) · Lean 4 (.lean)</pre>
+    </section>
+
+    <section class="panel" id="tab-explorer">
+      <div class="calc-box">
+        <h3 data-lang="en" style="margin-top:0">Portable Receipt Evidence Requirement Explorer</h3>
+        <h3 data-lang="zh" style="margin-top:0">可携带回执零求解复核要件推演台</h3>
+        <div class="calc-row">
+          <label for="caseSelect"><strong data-lang="en">Select Preset Scenario:</strong><strong data-lang="zh">选择预设推演场景：</strong></label>
+          <select id="caseSelect">
+            <option value="entailed">Modus Ponens: {P, P → Q} ⊢ Q (ENTAILED)</option>
+            <option value="refuted">Direct Refutation: {P, Q} ⊢ P ∧ ¬Q (REFUTED)</option>
+            <option value="independent">Contingent Gap (A01 / D03 / E04): {P} ⊢ Q (NOT_ENTAILED)</option>
+            <option value="inconsistent">Contradictory Premises: {P, ¬P} ⊢ Q (INCONSISTENT)</option>
+            <option value="wrong_query">Tampered Receiver Query / Epistemic System Mismatch (REJECTED)</option>
+          </select>
+        </div>
+        <pre id="explorerOut"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-lang="en">Logos Formal Kernel v1.0.0 · Author: Junfu Shi (SJF, @xngg1021) · License: Source Lineage License 1.0 (LicenseRef-Source-Lineage-1.0) · Offline zero-dependency portal.</span>
+    <span data-lang="zh">Logos 形式核验内核 v1.0.0 · 作者：Junfu Shi (SJF, @xngg1021) · 许可协议：Source Lineage License 1.0 (LicenseRef-Source-Lineage-1.0) · 离线零外部依赖门户。</span>
+  </footer>
+
+  <script>
+    (function () {
+      var langBtn = document.getElementById("toggleLang");
+      langBtn.addEventListener("click", function () {
+        document.body.classList.toggle("zh");
+      });
+
+      var tabBtns = document.querySelectorAll("nav.tabs button");
+      var panels = document.querySelectorAll(".panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tabBtns.forEach(function (b) { b.classList.remove("active"); });
+          panels.forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.getAttribute("data-tab")).classList.add("active");
+        });
+      });
+
+      var presets = {
+        entailed: {
+          protocol: "logos-receipt/pilot-1",
+          verdict: "ENTAILED",
+          evidence_checked_by_receiver: [
+            "1. Canonical query match (premises, conclusion, domain_mode='constant', epistemic_system='T', allow_infinite_model=false)",
+            "2. Non-vacuous premise_sat_witness (finite Kripke model satisfying {P, P -> Q})",
+            "3. Closed tableau tree (logos-proof/v1) for {+P, +(P -> Q), -Q} replayed by proofcheck.py (0 solver calls)"
+          ],
+          cli_command: "logos receipt verify examples/entailed.json receipts/entailed.json"
+        },
+        refuted: {
+          protocol: "logos-receipt/pilot-1",
+          verdict: "REFUTED",
+          evidence_checked_by_receiver: [
+            "1. Canonical query match against receiver's expected query",
+            "2. Non-vacuous premise_sat_witness + countermodel satisfying {P, Q, ¬(P ∧ ¬Q)}",
+            "3. Closed tableau tree (logos-proof/v1) proving {+P, +Q, +(P ∧ ¬Q)} closes on every branch"
+          ],
+          cli_command: "logos receipt verify examples/refuted.json receipts/refuted.json"
+        },
+        independent: {
+          protocol: "logos-receipt/pilot-1",
+          verdict: "NOT_ENTAILED",
+          evidence_checked_by_receiver: [
+            "1. Canonical query match against receiver's expected query",
+            "2. evidence.countermodel: full-vocabulary Kripke model where premises=True and conclusion=False",
+            "3. positive_model: second full-vocabulary Kripke model where premises=True and conclusion=True",
+            "4. Both models pass verify_countermodel_well_formed + strict_vocabulary truth replay (0 solver calls)"
+          ],
+          cli_command: "logos receipt verify examples/independent.json receipts/independent.json"
+        },
+        inconsistent: {
+          protocol: "logos-receipt/pilot-1",
+          verdict: "INCONSISTENT",
+          evidence_checked_by_receiver: [
+            "1. Canonical query match (prevents vacuum explosion from certifying an unrelated conclusion silently)",
+            "2. premise_sat_witness == null and countermodel == null",
+            "3. Closed tableau tree (logos-proof/v1) over premises {+P, +¬P} alone"
+          ],
+          cli_command: "logos receipt verify examples/inconsistent.json receipts/inconsistent.json"
+        },
+        wrong_query: {
+          protocol: "logos-receipt/pilot-1",
+          rejected: true,
+          exit_code: 2,
+          stderr_code: "wrong-query",
+          reason: "Packet checksum is intact for the sender's query, but receiver's expected conclusion or epistemic_system differs."
+        }
+      };
+
+      var sel = document.getElementById("caseSelect");
+      var out = document.getElementById("explorerOut");
+      function render() {
+        out.textContent = JSON.stringify(presets[sel.value], null, 2);
+      }
+      sel.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "premises": [
+    {
+      "op": "exists",
+      "var": "x",
+      "sort": "Entity",
+      "body": {
+        "op": "atom",
+        "predicate": "Person",
+        "args": [
+          {
+            "kind": "var",
+            "name": "x",
+            "sort": "Entity"
+          }
+        ]
+      }
+    }
+  ],
+  "conclusion": {
+    "op": "not",
+    "sub": {
+      "op": "forall",
+      "var": "x",
+      "sort": "Entity",
+      "body": {
+        "op": "not",
+        "sub": {
+          "op": "atom",
+          "predicate": "Person",
+          "args": [
+            {
+              "kind": "var",
+              "name": "x",
+              "sort": "Entity"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

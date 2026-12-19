@@ -1,0 +1,86 @@
+{
+  "benchmark_id": "de_scarcity_blind_heldout_6",
+  "extractor_version": "0.2.2-de-frozen-pre-peek",
+  "frozen_extractor_sha256": "d815cf70db6f586534dba2e465071cd44516c4159030f8b420b0a835408421be",
+  "zero_car_model_names_verified": true,
+  "exact_matches": 6,
+  "total": 6,
+  "accuracy": 1.0,
+  "details": [
+    {
+      "sample_id": "DE_BLIND_01",
+      "expected": "SCARCITY_DOUBLE_DIP_OR_REVERSAL",
+      "predicted": "SCARCITY_DOUBLE_DIP_OR_REVERSAL",
+      "match": true,
+      "v1_signals": [
+        "SCARCITY_FAREWELL"
+      ],
+      "v2_signals": [
+        "ENGINE_CONTINUES_OR_RETURNS"
+      ],
+      "l0_l4_proof": "Literal(Narrow)=CONSISTENT; Narrow|=Universal=NOT_ENTAILED; WithScarcityBridge=INCONSISTENT"
+    },
+    {
+      "sample_id": "DE_BLIND_02",
+      "expected": "SCARCITY_DOUBLE_DIP_OR_REVERSAL",
+      "predicted": "SCARCITY_DOUBLE_DIP_OR_REVERSAL",
+      "match": true,
+      "v1_signals": [
+        "SCARCITY_FAREWELL"
+      ],
+      "v2_signals": [
+        "ENGINE_CONTINUES_OR_RETURNS"
+      ],
+      "l0_l4_proof": "Literal(Narrow)=CONSISTENT; Narrow|=Universal=NOT_ENTAILED; WithScarcityBridge=INCONSISTENT"
+    },
+    {
+      "sample_id": "DE_BLIND_03",
+      "expected": "SCARCITY_DOUBLE_DIP_OR_REVERSAL",
+      "predicted": "SCARCITY_DOUBLE_DIP_OR_REVERSAL",
+      "match": true,
+      "v1_signals": [
+        "SCARCITY_FAREWELL"
+      ],
+      "v2_signals": [
+        "ENGINE_CONTINUES_OR_RETURNS"
+      ],
+      "l0_l4_proof": "Literal(Narrow)=CONSISTENT; Narrow|=Universal=NOT_ENTAILED; WithScarcityBridge=INCONSISTENT"
+    },
+    {
+      "sample_id": "DE_BLIND_04",
+      "expected": "SCARCITY_DOUBLE_DIP_OR_REVERSAL",
+      "predicted": "SCARCITY_DOUBLE_DIP_OR_REVERSAL",
+      "match": true,
+      "v1_signals": [
+        "ENGINE_CONTINUES_OR_RETURNS",
+        "PRIOR_DOWNSIZED_PHASE"
+      ],
+      "v2_signals": [
+        "ENGINE_CONTINUES_OR_RETURNS"
+      ],
+      "l0_l4_proof": "Literal(Narrow)=CONSISTENT; Narrow|=Universal=NOT_ENTAILED; WithScarcityBridge=INCONSISTENT"
+    },
+    {
+      "sample_id": "DE_BLIND_05",
+      "expected": "CONSISTENT_GENUINE_PHASEOUT_OR_SCOPED",
+      "predicted": "CONSISTENT_GENUINE_PHASEOUT_OR_SCOPED",
+      "match": true,
+      "v1_signals": [
+        "SCARCITY_FAREWELL"
+      ],
+      "v2_signals": [
+        "SCARCITY_FAREWELL"
+      ],
+      "l0_l4_proof": "No post-farewell engine continuation or reversal conflicts with universal phase-out"
+    },
+    {
+      "sample_id": "DE_BLIND_06",
+      "expected": "ABSTAIN_UNSUPPORTED",
+      "predicted": "ABSTAIN_UNSUPPORTED",
+      "match": true,
+      "v1_signals": [],
+      "v2_signals": [],
+      "l0_l4_proof": "No German/English scarcity-edition or powertrain-continuation construction matched"
+    }
+  ]
+}

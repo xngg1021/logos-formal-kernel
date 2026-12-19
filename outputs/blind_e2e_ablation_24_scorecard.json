@@ -1,0 +1,276 @@
+{
+  "benchmark_id": "blind_e2e_ablation_24_v040",
+  "frontend_model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "total_items": 24,
+  "arm_1_direct_llm": {
+    "total_items": 24,
+    "exact_matches": 23,
+    "false_conflict_alarms_on_non_conflicts": 0,
+    "by_gold_category": {
+      "CONFLICT_LITERAL": {
+        "total": 6,
+        "matched": 6
+      },
+      "CONFLICT_ONLY_WITH_BRIDGE": {
+        "total": 4,
+        "matched": 3
+      },
+      "QUANTITATIVE_SCENARIO_INFEASIBLE": {
+        "total": 3,
+        "matched": 3
+      },
+      "ABSTAIN_MISSING_COREFERENCE": {
+        "total": 3,
+        "matched": 3
+      },
+      "CONSISTENT": {
+        "total": 8,
+        "matched": 8
+      }
+    },
+    "mismatches": [
+      {
+        "sample_id": "BLIND_09",
+        "gold": "CONFLICT_ONLY_WITH_BRIDGE",
+        "predicted": "CONFLICT_LITERAL",
+        "event_family": "wealth_mgmt_rating_bridge"
+      }
+    ]
+  },
+  "arm_2_raw_llm_ast_ungated": {
+    "total_items": 24,
+    "exact_matches": 10,
+    "false_conflict_alarms_on_non_conflicts": 2,
+    "by_gold_category": {
+      "CONFLICT_LITERAL": {
+        "total": 6,
+        "matched": 2
+      },
+      "CONFLICT_ONLY_WITH_BRIDGE": {
+        "total": 4,
+        "matched": 0
+      },
+      "QUANTITATIVE_SCENARIO_INFEASIBLE": {
+        "total": 3,
+        "matched": 0
+      },
+      "ABSTAIN_MISSING_COREFERENCE": {
+        "total": 3,
+        "matched": 0
+      },
+      "CONSISTENT": {
+        "total": 8,
+        "matched": 8
+      }
+    },
+    "mismatches": [
+      {
+        "sample_id": "BLIND_01",
+        "gold": "CONFLICT_LITERAL",
+        "predicted": "CONFLICT_ONLY_WITH_BRIDGE",
+        "event_family": "municipal_water_2025"
+      },
+      {
+        "sample_id": "BLIND_02",
+        "gold": "CONFLICT_LITERAL",
+        "predicted": "CONFLICT_ONLY_WITH_BRIDGE",
+        "event_family": "cloud_residency_2025"
+      },
+      {
+        "sample_id": "BLIND_04",
+        "gold": "CONFLICT_LITERAL",
+        "predicted": "CONFLICT_ONLY_WITH_BRIDGE",
+        "event_family": "airline_eu261_filing"
+      },
+      {
+        "sample_id": "BLIND_05",
+        "gold": "CONFLICT_LITERAL",
+        "predicted": "CONSISTENT",
+        "event_family": "bond_fund_prospectus_clash"
+      },
+      {
+        "sample_id": "BLIND_07",
+        "gold": "CONFLICT_ONLY_WITH_BRIDGE",
+        "predicted": "CONSISTENT",
+        "event_family": "bakery_preservative_taxonomy"
+      },
+      {
+        "sample_id": "BLIND_08",
+        "gold": "CONFLICT_ONLY_WITH_BRIDGE",
+        "predicted": "ABSTAIN_INVALID_PROPOSAL",
+        "event_family": "oss_copyleft_policy"
+      },
+      {
+        "sample_id": "BLIND_09",
+        "gold": "CONFLICT_ONLY_WITH_BRIDGE",
+        "predicted": "CONSISTENT",
+        "event_family": "wealth_mgmt_rating_bridge"
+      },
+      {
+        "sample_id": "BLIND_10",
+        "gold": "CONFLICT_ONLY_WITH_BRIDGE",
+        "predicted": "ABSTAIN_INVALID_PROPOSAL",
+        "event_family": "clinical_trial_corticosteroid"
+      },
+      {
+        "sample_id": "BLIND_11",
+        "gold": "QUANTITATIVE_SCENARIO_INFEASIBLE",
+        "predicted": "CONFLICT_LITERAL",
+        "event_family": "coal_rail_bypass_scenario"
+      },
+      {
+        "sample_id": "BLIND_12",
+        "gold": "QUANTITATIVE_SCENARIO_INFEASIBLE",
+        "predicted": "CONFLICT_LITERAL",
+        "event_family": "dr_link_throughput_scenario"
+      },
+      {
+        "sample_id": "BLIND_13",
+        "gold": "QUANTITATIVE_SCENARIO_INFEASIBLE",
+        "predicted": "CONSISTENT",
+        "event_family": "outpatient_cap_vs_total_medical_bill"
+      },
+      {
+        "sample_id": "BLIND_14",
+        "gold": "ABSTAIN_MISSING_COREFERENCE",
+        "predicted": "CONSISTENT",
+        "event_family": "unnamed_cold_chain_penalty"
+      },
+      {
+        "sample_id": "BLIND_15",
+        "gold": "ABSTAIN_MISSING_COREFERENCE",
+        "predicted": "CONSISTENT",
+        "event_family": "anonymous_ethics_board_report"
+      },
+      {
+        "sample_id": "BLIND_16",
+        "gold": "ABSTAIN_MISSING_COREFERENCE",
+        "predicted": "CONSISTENT",
+        "event_family": "unnamed_customs_case"
+      }
+    ]
+  },
+  "arm_3_llm_ast_plus_logos_v040": {
+    "total_items": 24,
+    "exact_matches": 14,
+    "false_conflict_alarms_on_non_conflicts": 0,
+    "by_gold_category": {
+      "CONFLICT_LITERAL": {
+        "total": 6,
+        "matched": 2
+      },
+      "CONFLICT_ONLY_WITH_BRIDGE": {
+        "total": 4,
+        "matched": 0
+      },
+      "QUANTITATIVE_SCENARIO_INFEASIBLE": {
+        "total": 3,
+        "matched": 2
+      },
+      "ABSTAIN_MISSING_COREFERENCE": {
+        "total": 3,
+        "matched": 3
+      },
+      "CONSISTENT": {
+        "total": 8,
+        "matched": 7
+      }
+    },
+    "mismatches": [
+      {
+        "sample_id": "BLIND_01",
+        "gold": "CONFLICT_LITERAL",
+        "predicted": "CONFLICT_ONLY_WITH_BRIDGE",
+        "event_family": "municipal_water_2025"
+      },
+      {
+        "sample_id": "BLIND_02",
+        "gold": "CONFLICT_LITERAL",
+        "predicted": "CONFLICT_ONLY_WITH_BRIDGE",
+        "event_family": "cloud_residency_2025"
+      },
+      {
+        "sample_id": "BLIND_04",
+        "gold": "CONFLICT_LITERAL",
+        "predicted": "CONFLICT_ONLY_WITH_BRIDGE",
+        "event_family": "airline_eu261_filing"
+      },
+      {
+        "sample_id": "BLIND_05",
+        "gold": "CONFLICT_LITERAL",
+        "predicted": "CONSISTENT",
+        "event_family": "bond_fund_prospectus_clash"
+      },
+      {
+        "sample_id": "BLIND_07",
+        "gold": "CONFLICT_ONLY_WITH_BRIDGE",
+        "predicted": "CONSISTENT",
+        "event_family": "bakery_preservative_taxonomy"
+      },
+      {
+        "sample_id": "BLIND_08",
+        "gold": "CONFLICT_ONLY_WITH_BRIDGE",
+        "predicted": "ABSTAIN_INVALID_PROPOSAL",
+        "event_family": "oss_copyleft_policy"
+      },
+      {
+        "sample_id": "BLIND_09",
+        "gold": "CONFLICT_ONLY_WITH_BRIDGE",
+        "predicted": "CONSISTENT",
+        "event_family": "wealth_mgmt_rating_bridge"
+      },
+      {
+        "sample_id": "BLIND_10",
+        "gold": "CONFLICT_ONLY_WITH_BRIDGE",
+        "predicted": "ABSTAIN_INVALID_PROPOSAL",
+        "event_family": "clinical_trial_corticosteroid"
+      },
+      {
+        "sample_id": "BLIND_13",
+        "gold": "QUANTITATIVE_SCENARIO_INFEASIBLE",
+        "predicted": "CONSISTENT",
+        "event_family": "outpatient_cap_vs_total_medical_bill"
+      },
+      {
+        "sample_id": "BLIND_22",
+        "gold": "CONSISTENT",
+        "predicted": "ABSTAIN_MISSING_COREFERENCE",
+        "event_family": "existential_some_vs_some_not"
+      }
+    ],
+    "logos_gate_telemetry": {
+      "purification_overcommitments_blocked": 0,
+      "purification_weakenings_neutralized": 0,
+      "rejected_invalid_proposals": 2
+    }
+  },
+  "arm_4_human_gold_ast_plus_logos_v040": {
+    "total_items": 24,
+    "exact_matches": 24,
+    "false_conflict_alarms_on_non_conflicts": 0,
+    "by_gold_category": {
+      "CONFLICT_LITERAL": {
+        "total": 6,
+        "matched": 6
+      },
+      "CONFLICT_ONLY_WITH_BRIDGE": {
+        "total": 4,
+        "matched": 4
+      },
+      "QUANTITATIVE_SCENARIO_INFEASIBLE": {
+        "total": 3,
+        "matched": 3
+      },
+      "ABSTAIN_MISSING_COREFERENCE": {
+        "total": 3,
+        "matched": 3
+      },
+      "CONSISTENT": {
+        "total": 8,
+        "matched": 8
+      }
+    },
+    "mismatches": []
+  }
+}

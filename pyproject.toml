@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logos-formal-kernel"
+version = "1.0.0"
+description = "Deterministic bounded formal reasoning, portable zero-solver verification receipts, structural clause linting, upstream industry-standard verifiers, external SMT/ATP/Lean4 solver bridge, and source-anchored verification kernel"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "LicenseRef-Source-Lineage-1.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Junfu Shi (SJF, xngg1021)" }]
+keywords = [
+  "formal-verification",
+  "first-order-logic",
+  "smt-lib",
+  "z3",
+  "lean4",
+  "tableau",
+  "mcp-server",
+  "proof-checking",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/xngg1021/logos-formal-kernel"
+Repository = "https://github.com/xngg1021/logos-formal-kernel.git"
+Issues = "https://github.com/xngg1021/logos-formal-kernel/issues"
+
+[project.optional-dependencies]
+smt = ["z3-solver>=4.13.0"]
+dev = ["pytest>=8.0", "setuptools>=77.0.3", "wheel", "z3-solver>=4.13.0"]
+
+[project.scripts]
+logos = "logos_engine.cli:main"
+logos-mcp = "logos_engine.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["logos_engine*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

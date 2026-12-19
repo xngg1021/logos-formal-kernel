@@ -1,0 +1,31 @@
+{
+  "audit_methodology": "SEVEN_LANGUAGE_OFFICIAL_PARALLEL_EQUIVALENCE_L4_L0",
+  "manifest_verification": {
+    "dataset_id": "multilingual_parallel_7lang_un_and_automotive_2026",
+    "verified_documents": 9,
+    "verified_languages": [
+      "de",
+      "en",
+      "es",
+      "ja",
+      "ru",
+      "tr",
+      "zh"
+    ]
+  },
+  "languages_covered": [
+    "de",
+    "en",
+    "es",
+    "ja",
+    "ru",
+    "tr",
+    "zh"
+  ],
+  "art4_cross_lingual_pairs_passed": 21,
+  "art11_cross_lingual_pairs_passed": 21,
+  "industrial_de_en_parallel_pairs_passed": 3,
+  "divergence_negative_controls_passed": 2,
+  "total_parallel_checks_passed": 47,
+  "v01_naive_parity_false_clashes_prevented": 12
+}
